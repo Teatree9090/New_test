@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scrollytelling Story</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Georgia, serif;
+      line-height: 1.6;
+      background: #f7f7f7;
+      color: #111;
+    }
+
+    header {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 6rem 1.25rem 4rem;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: clamp(2.25rem, 6vw, 4.5rem);
+      line-height: 1.05;
+      margin-bottom: 1rem;
+    }
+
+    header p {
+      font-size: 1.25rem;
+      color: #555;
+    }
+
+    .scrolly {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem;
+    }
+
+    .steps {
+      position: relative;
+      z-index: 2;
+    }
+
+    .step {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+    }
+
+    .step-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      font-size: 1.1rem;
+    }
+
+    .step-card h2 {
+      margin-top: 0;
+      font-size: 1.6rem;
+    }
+
+    .chart-area {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .chart {
+      display: none;
+      width: 100%;
+      background: white;
+      padding: 1rem;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+
+    .chart.active {
+      display: block;
+    }
+
+    .flourish-embed {
+      width: 100%;
+      min-height: 620px;
+    }
+
+    footer {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 4rem 1.25rem 6rem;
+      font-size: 1.1rem;
+    }
+
+    @media (max-width: 800px) {
+      .scrolly {
+        display: block;
+      }
+
+      .chart-area {
+        position: sticky;
+        top: 0;
+        height: 55vh;
+        background: #f7f7f7;
+        padding: 1rem 0;
+      }
+
+      .step {
+        min-height: 75vh;
+      }
+
+      .flourish-embed {
+        min-height: 420px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Your Scrollytelling Headline Goes Here</h1>
+    <p>
+      Add a short introduction here. Explain what the reader is about to see
+      and why the story matters.
+    </p>
+  </header>
+
+  <main class="scrolly">
+
+    <section class="steps">
+      <div class="step" data-chart="chart-1">
+        <div class="step-card">
+          <h2>Section One Headline</h2>
+          <p>
+            Placeholder text for your first chart. Write the setup here.
+            Explain what the reader should notice as this chart appears.
+          </p>
+        </div>
+      </div>
+
+      <div class="step" data-chart="chart-2">
+        <div class="step-card">
+          <h2>Section Two Headline</h2>
+          <p>
+            Placeholder text for your second chart. Add analysis, context,
+            or a transition from the previous chart.
+          </p>
+        </div>
+      </div>
+
+      <div class="step" data-chart="chart-3">
+        <div class="step-card">
+          <h2>Section Three Headline</h2>
+          <p>
+            Placeholder text for your third chart. Use this space to highlight
+            the most important takeaway.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chart-area">
+      <div id="chart-1" class="chart active">
+        <div class="flourish-embed flourish-chart" data-src="visualisation/28733331">
+          <noscript>
+            <img src="https://public.flourish.studio/visualisation/28733331/thumbnail" width="100%" alt="chart visualization" />
+          </noscript>
+        </div>
+      </div>
+
+      <div id="chart-2" class="chart">
+        <div class="flourish-embed flourish-chart" data-src="visualisation/28734017">
+          <noscript>
+            <img src="https://public.flourish.studio/visualisation/28734017/thumbnail" width="100%" alt="chart visualization" />
+          </noscript>
+        </div>
+      </div>
+
+      <div id="chart-3" class="chart">
+        <div class="flourish-embed flourish-chart" data-src="visualisation/28734069">
+          <noscript>
+            <img src="https://public.flourish.studio/visualisation/28734069/thumbnail" width="100%" alt="chart visualization" />
+          </noscript>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <h2>Conclusion Headline</h2>
+    <p>
+      Add your closing paragraph here. Summarize the main finding and tell
+      readers what they should take away from the story.
+    </p>
+  </footer>
+
+  <script src="https://public.flourish.studio/resources/embed.js"></script>
+
+  <script>
+    const steps = document.querySelectorAll(".step");
+    const charts = document.querySelectorAll(".chart");
+
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const chartId = entry.target.dataset.chart;
+
+            charts.forEach(chart => {
+              chart.classList.remove("active");
+            });
+
+            document.getElementById(chartId).classList.add("active");
+          }
+        });
+      },
+      {
+        threshold: 0.55
+      }
+    );
+
+    steps.forEach(step => observer.observe(step));
+  </script>
+
+</body>
+</html>
